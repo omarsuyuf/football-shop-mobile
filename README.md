@@ -1,3 +1,29 @@
+Pertanyaan Tugas 7 :
+
+1. Jelaskan perbedaan antara Navigator.push() dan Navigator.pushReplacement() pada Flutter. Dalam kasus apa sebaiknya masing-masing digunakan pada aplikasi Football Shop kamu?
+
+Navigator.push() menambahkan halaman baru di atas stack, sehingga user bisa kembali ke halaman sebelumnya dengan tombol back. Sedangkan Navigator.pushReplacement() mengganti halaman saat ini dengan halaman baru, jadi user tidak bisa kembali ke halaman sebelumnya
+
+Di Football Shop :
+Navigator.push() digunakan saat menekan tombol "Create Product" dari home page, karena user perlu bisa kembali ke home
+Navigator.pushReplacement() digunakan di drawer saat navigasi ke Home atau Add Product, agar tidak menumpuk banyak halaman di stack
+
+2. Bagaimana kamu memanfaatkan hierarchy widget seperti Scaffold, AppBar, dan Drawer untuk membangun struktur halaman yang konsisten di seluruh aplikasi?
+
+Saya menggunakan struktur konsisten yang dimana Scaffold sebagai kerangka dasar setiap halaman, AppBar di bagian atas dengan judul dan warna primary yang sama, dan LeftDrawer yang dapat diakses dari semua halaman untuk navigasi global. Jadi setiap halaman akan memiliki tampilan dan cara navigasi yang sama
+
+3. Dalam konteks desain antarmuka, apa kelebihan menggunakan layout widget seperti Padding, SingleChildScrollView, dan ListView saat menampilkan elemen-elemen form? Berikan contoh penggunaannya dari aplikasi kamu.
+
+- Padding : Memberikan jarak konsisten di sekitar form field agar tidak menempel di tepi layar (contoh: padding: const EdgeInsets.all(8.0))
+- SingleChildScrollView : Memungkinkan form dapat discroll ketika keyboard muncul atau layar kecil, mencegah overflow (contoh: di productlist_form.dart membungkus Column yang berisi semua field form)
+- Column : Menyusun elemen form secara vertikal dengan rapi dari atas ke bawah (contoh: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [TextFormField(...), TextFormField(...), DropdownButton(...)]))
+
+4. Bagaimana kamu menyesuaikan warna tema agar aplikasi Football Shop memiliki identitas visual yang konsisten dengan brand toko?
+
+Saya menggunakan Theme.of(context) di main.dart dengan ColorScheme.fromSwatch(primarySwatch: Colors.blue) untuk warna utama biru yang konsisten. Lalu, saya custom warna tombol di home page, biru untuk "All Products", hijau untuk "My Products", dan merah untuk "Create Product" agar setiap tombol mudah dibedakan. AppBar juga menggunakan warna primary dari tema untuk menjaga konsistensi visual.
+
+
+
 Pertanyaan Tugas 6 :
 
 1. Jelaskan apa itu widget tree pada Flutter dan bagaimana hubungan parent-child (induk-anak) bekerja antar widget.
