@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:football_shop/screens/menu.dart';
+import 'package:pbp_django_auth/pbp_django_auth.dart';
+import 'package:provider/provider.dart';
+import 'package:football_shop/screens/login.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,9 +14,14 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
+    return Provider(
+      create: (_) {
+          CookieRequest request = CookieRequest();
+        return request;
+      },
+      child: MaterialApp(
+        title: 'Football Shop',
+        theme: ThemeData(
         // This is the theme of your application.
         //
         // TRY THIS: Try running your application with "flutter run". You'll see
@@ -29,9 +37,33 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-         colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.blue).copyWith(secondary: Colors.blueAccent[400]),
+          scaffoldBackgroundColor: const Color(0xFF0F172A), // Dark blue-gray
+          
+          // AppBar emerald
+          appBarTheme: const AppBarTheme(
+            backgroundColor: Color(0xFF10B981), // Emerald
+            foregroundColor: Colors.white,
+          ),
+          
+          // Button emerald
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF10B981), // Emerald
+              foregroundColor: Colors.white,
+            ),
+          ),
+          
+          // Primary color emerald
+          primarySwatch: Colors.green,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: const Color(0xFF10B981), // Emerald
+            brightness: Brightness.dark,
+          ),
+          
+          useMaterial3: true,
+        ),
+        home: const LoginPage(),
       ),
-      home: MyHomePage(),
     );
   }
 }

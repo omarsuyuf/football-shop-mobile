@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:football_shop/screens/menu.dart'; 
+import 'package:football_shop/screens/menu.dart';
+import 'package:football_shop/screens/productlist_form.dart'; // Sesuaikan dengan nama file form kamu
+import 'package:football_shop/screens/product_entry_list.dart'; // Sesuaikan dengan nama file list kamu
+import 'package:football_shop/screens/login.dart';
+import 'package:pbp_django_auth/pbp_django_auth.dart';
+import 'package:provider/provider.dart';
 
 class ItemCard extends StatelessWidget {
   // Menampilkan kartu dengan ikon dan nama.
+  final ItemHomepage item;
 
-  final ItemHomepage item; 
-
-  const ItemCard(this.item, {super.key}); 
+  const ItemCard(this.item, {super.key});
 
   @override
   Widget build(BuildContext context) {
+    final request = context.watch<CookieRequest>();
+    
     Color getButtonColor(String name) {
       switch (name) {
         case "All Products":
@@ -22,21 +28,57 @@ class ItemCard extends StatelessWidget {
           return Theme.of(context).colorScheme.secondary;
       }
     }
+
     return Material(
       // Menentukan warna latar belakang dari tema aplikasi.
       color: getButtonColor(item.name),
       // Membuat sudut kartu melengkung.
       borderRadius: BorderRadius.circular(12),
-
       child: InkWell(
         // Aksi ketika kartu ditekan.
-        onTap: () {
+        onTap: () async {
           // Menampilkan pesan SnackBar saat kartu ditekan.
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              SnackBar(content: Text("Kamu telah menekan tombol ${item.name}!"))
+                SnackBar(content: Text("Kamu telah menekan tombol ${item.name}!")));
+          
+          if (item.name == "Create Product") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ProductFormPage(), // Sesuaikan nama class
+              ),
             );
+          } else if (item.name == "All Products") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ProductEntryListPage(), // Sesuaikan nama class
+              ),
+            );
+          } else if (item.name == "Logout") {
+            final response = await request.logout("http://localhost:8000/auth/logout/");
+            String message = response["message"];
+            if (context.mounted) {
+              if (response['status']) {
+                String uname = response["username"];
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                  content: Text("$message Sampai jumpa lagi, $uname."),
+                ));
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(message),
+                  ),
+                );
+              }
+            }
+          }
         },
         // Container untuk menyimpan Icon dan Text
         child: Container(
@@ -64,5 +106,4 @@ class ItemCard extends StatelessWidget {
       ),
     );
   }
-
 }

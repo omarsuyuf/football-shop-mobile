@@ -1,4 +1,63 @@
-Pertanyaan Tugas 7 :
+Pertanyaan Tugas 9 :
+
+1. Jelaskan mengapa kita perlu membuat model Dart saat mengambil/mengirim data JSON? Apa konsekuensinya jika langsung memetakan Map<String, dynamic> tanpa model (terkait validasi tipe, null-safety, maintainability)?
+
+- Agar tipe data aman, karna jika pakai Map<String,dynamic> bisa rawan salah tipe dan error baru muncul saat runtime
+- Null-safety terkontrol, bisa mengatur mana model b yang boleh null, mana yang wajib ada
+- Agar coding lebih rapi
+- Refactor aman, jika ganti nama field di model, IDE bantu, sednagkan di Map mentah, semua pakai string manual, gampang typo
+jika maksa pakai Map saja
+
+2. Apa fungsi package http dan CookieRequest dalam tugas ini? Jelaskan perbedaan peran http vs CookieRequest.
+
+- http = client biasa, tidak menyimpan cookie. Setiap request harus atur header sendiri
+- CookieRequest = sama seperti http tapi otomatis simpan & kirim cookie sesi Django, jadi seperti login/logout dan endpoint yang butuh session bisa jalan
+
+3. Jelaskan mengapa instance CookieRequest perlu untuk dibagikan ke semua komponen di aplikasi Flutter.
+
+Agar satu sesi dipakai seluruh aplikasi, kalau tiap widget bikin instance baru, cookie hilang, status login kacau, dan request ke endpoint terproteksi gagal
+
+4. Jelaskan konfigurasi konektivitas yang diperlukan agar Flutter dapat berkomunikasi dengan Django. Mengapa kita perlu menambahkan 10.0.2.2 pada ALLOWED_HOSTS, mengaktifkan CORS dan pengaturan SameSite/cookie, dan menambahkan izin akses internet di Android? Apa yang akan terjadi jika konfigurasi tersebut tidak dilakukan dengan benar?
+
+- 10.0.2.2 di ALLOWED_HOSTS = emulator butuh address ini untuk akses server device agar allowed
+- CORS aktif = agar frontend boleh akses backend beda origin
+- Cookie SameSite + credentials = agar session cookie Django boleh dikirim ke Flutter, jika salah, login bakal selalu gagal
+- Izin internet di AndroidManifest = jika tidak, app Android tidak bisa akses jaringan sama sekali
+
+5. Jelaskan mekanisme pengiriman data mulai dari input hingga dapat ditampilkan pada Flutter.
+
+Input user → Flutter kirim POST/GET lewat CookieRequest → Django proses dan balikin JSON → Flutter parse ke model → UI tampilkan data
+
+6. Jelaskan mekanisme autentikasi dari login, register, hingga logout. Mulai dari input data akun pada Flutter ke Django hingga selesainya proses autentikasi oleh Django dan tampilnya menu pada Flutter.
+
+- Login/Register
+Flutter kirim data → Django cek → Django kirim cookie session → CookieRequest simpan cookie → setiap request berikutnya otomatis kirim cookie → Django anggap user sudah login → Flutter tampilkan menu yang login required
+
+- Logout
+Flutter panggil logout → Django hapus session → CookieRequest buang cookie → user dianggap keluar
+
+7. Jelaskan bagaimana cara kamu mengimplementasikan checklist di atas secara step-by-step! (bukan hanya sekadar mengikuti tutorial).
+
+1. Buat app authentication di Django
+2. Install & setup django-cors-headers untuk akses cross-origin, Tambah 10.0.2.2 ke ALLOWED_HOSTS
+3. Buat 3 function: login(), register(), logout() yang return JSON
+4. Setup routing di urls.py
+4. Install package provider dan pbp_django_auth
+5. Setup Provider di main.dart untuk share CookieRequest
+6. Buat halaman login,register yang POST ke endpoint Django
+7. Bikin model dart dari copy response json yang diconvert dan tambah null safety handling di model
+8. Buat function fetchProduct() yang GET dari endpoint /json/
+9. Ubah parse JSON jadi List<ProductEntry>, lalu buat widget ProductCard untuk setiap item
+10. Buat endpoint create_product_flutter() di Django yang terima POST
+11. Buat form di Flutter dengan semua field product, validasi input di form, POST data ke Django dengan request.postJson()
+12. Buat halaman detail produk
+13. Set theme color menyesuaikan django
+
+
+
+
+
+Pertanyaan Tugas 8 :
 
 1. Jelaskan perbedaan antara Navigator.push() dan Navigator.pushReplacement() pada Flutter. Dalam kasus apa sebaiknya masing-masing digunakan pada aplikasi Football Shop kamu?
 
@@ -24,7 +83,7 @@ Saya menggunakan Theme.of(context) di main.dart dengan ColorScheme.fromSwatch(pr
 
 
 
-Pertanyaan Tugas 6 :
+Pertanyaan Tugas 7 :
 
 1. Jelaskan apa itu widget tree pada Flutter dan bagaimana hubungan parent-child (induk-anak) bekerja antar widget.
 Widget tree adalah struktur hierarki dari semua widget dalam aplikasi Flutter. Setiap widget bisa berisi widget lain di dalamnya dimana widget yang di dalam disebut sebagai child dan yang membungkus disebut parent
